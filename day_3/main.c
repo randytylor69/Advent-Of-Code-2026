@@ -20,6 +20,7 @@ int main(){
 	freaky_readfile(&grid_height, &grid_width, filename);
 	char grid[grid_width][grid_height];
 	populate_grid(grid_height, grid_width, grid, filename );
-
+	int count = solution(grid_height, grid_width, grid);
+	printf("Count: %d\n", count);
 	return 0;
 }
