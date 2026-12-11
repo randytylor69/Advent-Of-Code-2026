@@ -61,36 +61,37 @@ void populate_grid(int grid_height, int grid_width, char grid[][grid_width],  ch
 int solution(int grid_height, int grid_width, char grid[][grid_width]){
 	int count = 0;
     int hash_count = 0;
-	int step = 0;  // dimensions of the square
+    int step = 0;  // dimensions of the square
 
-	/* first loop: check all # */
-	for (size_t row=0; row<grid_height; row++){
-		for (size_t col=0; col<grid_width; col++){
-			step = 1; // reset step
+    /* first loop: check all # */
+    for (size_t row=0; row<grid_height; row++){
+        for (size_t col=0; col<grid_width; col++){
+            step = 1; // reset step
 
-			if (grid[row][col]=='#'){
-                hash_count++;
-				/* 2nd loop: search for another # in the same row */
-				for (size_t i=col+1; i<grid_width; i++){
+            if (grid[row][col]=='#'){
+               hash_count++;
+                /* 2nd loop: search another # in the same row */
+               for (size_t i=col+1; i<grid_width; i++){
+                   if (grid[row][i]=='#'){
+                       /* found. go down [STEP] for another.*/
 
-                    if(grid[row][i]== '#'){
-                        /* found a match. go down [STEP] for another.*/
-                        if (grid[row+step][i]=='#'
-                                && grid[row+step][i-step]=='#'){
-                            count++;
-                            printf("(%d)Found one at [%ld][%ld]  [%ld][%ld]  [%ld][%ld]  [%ld][%ld] of size: %d\n", 
-                                    hash_count,
-                                    row,col,row,i, row+step,i,row+step,i-step,                                step+1);
-                        }
-                    }
-                    step++;
+                       // prelim CHECK: out of bounds?
+                       if (row+step >= grid_height){
+                           break;
+                       }
+
+                       if (grid[row+step][i]=='#'
+                               && grid[row+step][i-step]=='#'){
+                           count++;
+                       }
+                   }
+                   step++;
                 }
-			}
-		}
+            }
+        }
 
-	}
-	return count;
+    }
+    return count;
 }
-
 
 #endif
