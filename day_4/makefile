@@ -1,2 +1,2 @@
-main: main.c
-	gcc main.c -Wall -o main
+main: main.c utils.c utils.h
+	gcc main.c utils.c -Wall -o main
